@@ -1,17 +1,4 @@
-Normalization
-----------------
 
-Normalization is the process of organizing data in database tables to reduce unnecessary data duplication and avoid data-related problems.
-
-The two things we should remember are:
-
-Normalization -> reduce redundancy (duplicate data)
-
-and
-
-Normalization -> improve data consistency
-
-That's the basic idea.
 
 Why do we need Normalization?
 --------------------------------
