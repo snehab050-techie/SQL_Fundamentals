@@ -121,3 +121,30 @@ COUNT(column_name) counts only the rows where that particular column is NOT NULL
 - Why must non-aggregated selected columns generally appear in GROUP BY?
 
 Non-aggregated columns generally must appear in GROUP BY because SQL needs to know how to group the rows when aggregate functions like SUM(), AVG(), or COUNT() are used. Otherwise, SQL cannot determine which value to display for a non-aggregated column. This is the general rule in standard SQL, with some database-specific exceptions.
+
+---------------
+
+Oracle SQL 
+
+Find employees who joined in the last 30 days
+
+SELECT *
+FROM employees
+WHERE joining_date >=
+TRUNC(SYSDATE) - 30;
+
+Here,
+
+TRUNC() strips the time portion from a date, resetting it to midnight (00:00:00) so you don't accidentally miss records based on what time of day we run the query.
+
+Example :
+
+
+Example: Why It Matters
+
+Suppose it is currently December 16 at 2:00 PM, and you run the query without TRUNC():
+
+• SYSDATE - 30 evaluates to November 16 at 2:00 PM.
+• An employee who joined on November 16 at 9:00 AM will be excluded, because 9:00 AM is earlier than 2:00 PM.
+
+Using TRUNC(SYSDATE) - 30 changes the cutoff to November 16 at 12:00 AM (midnight), ensuring you capture everyone who joined at any point on that day.
