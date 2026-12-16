@@ -552,3 +552,14 @@ SELECT emp_name, salary,
 FROM employees;
 
 This ensures the window frame includes all rows, so LAST_VALUE() returns the actual last salary in the window.
+
+-- Find employees who earn more than their own dept avg salary without using corelated subquery - use window function
+
+WITH result
+AS
+(SELECT *,
+		AVG(salary) OVER(PARTITION BY department) AS dept_avg_sal
+FROM employees)
+SELECT *
+FROM result
+WHERE salary > dept_avg_sal;
