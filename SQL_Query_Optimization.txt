@@ -434,7 +434,7 @@ FROM employees
 WHERE employee_id = 1003;
 
 SELECT *
-FROM TABLE(DBMS_XPLAN.DISPLAY);
+FROM TABLE(DBMS_XPLAN.DISPLAY);       // Estimated execution plan
 
 --------------------------------------------------------------------------------
 | Id | Operation         | Name            | Rows | Cost |
@@ -446,6 +446,16 @@ FROM TABLE(DBMS_XPLAN.DISPLAY);
 TABLE ACCESS FULL
 
 This means Oracle is doing a Full Table Scan.
+
+This will give us an estimated execution plan.
+
+To check the actual execution statistics, use below query -
+
+SELECT *
+FROM TABLE( DBMS_XPLAN.DISPLAY_CURSOR)
+(
+	NULL, NULL, 'ALLSTATS LAST'
+));
 
 To check indexes
 -------------------
