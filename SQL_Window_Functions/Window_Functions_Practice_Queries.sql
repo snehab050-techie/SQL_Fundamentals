@@ -116,6 +116,14 @@ SELECT *
 FROM result
 WHERE sal_rabk_dept <= 2;
 
+-- Without CTE
+
+SELECT*
+FROM (SELECT *,
+		DENSE_RANK() OVER(PARTITION BY dept_id ORDER BY salary DESC) AS dept_sal_rank
+FROM employee) AS res
+WHERE dept_sal_rank <=2;
+
 -- Products Table
 CREATE TABLE products (
     product_id INT PRIMARY KEY,
